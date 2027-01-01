@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+
+jobs:
+  lint:
+    name: Lint config files
+    runs-on: docker
+    container:
+      image: ghcr.io/renovatebot/renovate:45@sha256:0190da03e9fd33a6140ff2f0dd4ce404a41bd06092b071b03996ce634b6e130b
+
+    strategy:
+      matrix:
+        file:
+          - default.json
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          show-progress: false
+
+      - run: renovate-config-validator --no-global --strict --migrate ${{ matrix.file }}
+        env:
+          LOG_LEVEL: debug
+          RENOVATE_PLATFORM: forgejo
+          RENOVATE_ENDPOINT: ${{ forge.server_url }}
+          FORCE_COLOR: '1'

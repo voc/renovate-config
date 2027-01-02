@@ -8,7 +8,7 @@ jobs:
     name: Lint config files
     runs-on: docker
     container:
-      image: ghcr.io/renovatebot/renovate:45@sha256:0190da03e9fd33a6140ff2f0dd4ce404a41bd06092b071b03996ce634b6e130b
+      image: ghcr.io/renovatebot/renovate:45@sha256:84115b8d7dd960d39105d958f1f765e0cd55fb9fd235a37f683e1021ea89075f
 
     strategy:
       matrix:
